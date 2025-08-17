@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>AI Content Assistant — Dashboard</title>
+<meta name="description" content="Blank dashboard scaffold for AI Content Assistant."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c;--fg:#f5f6f7;--muted:#b6b8bd;--line:#1b1c21;
+  --glass1:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.03);
+  --sidebar:#111216;--sidebarBorder:rgba(255,255,255,.18);
+  --blur:14px;--radius:14px;--soft:0 10px 30px rgba(0,0,0,.35);
+  --trans:220ms cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;height:100%}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.title{font-family:"Playfair Display",serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--fg);font-weight:600;letter-spacing:.2px;transition:transform var(--trans),background var(--trans),opacity var(--trans),border var(--trans);cursor:pointer}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
+.btn-primary{background:#fff;color:#000;border-color:#fff;box-shadow:0 8px 30px rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.08)}
+.input{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}
+.input input{flex:1;background:transparent;border:0;outline:0;color:#fff}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(16,16,18,.98);backdrop-filter:saturate(120%) blur(var(--blur));-webkit-backdrop-filter:saturate(120%) blur(var(--blur));border-bottom:1px solid rgba(255,255,255,.14)}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:32px;height:32px;border-radius:9px;background:conic-gradient(from 180deg,#fff,#9b9b9b,#2a2a2a,#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),var(--soft)}
+.brand span{font-size:16px}
+.search{flex:1;max-width:560px}
+.kbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+.khint{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid rgba(255,255,255,.18);padding:2px 6px;border-radius:6px}
+.actions{display:flex;gap:8px;align-items:center}
+.avatar{width:32px;height:32px;border-radius:50%;background:#2a2b2f;border:1px solid rgba(255,255,255,.18)}
+
+/* App shell */
+.app{display:grid;grid-template-rows:auto 1fr;min-height:100svh}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:calc(100svh - 64px)}
+.sidebar{background:var(--sidebar);border-right:1px solid var(--sidebarBorder)}
+.side-inner{height:100%;display:flex;flex-direction:column}
+.side-top{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.side-title{font-weight:700}
+.side-toggle{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.side-nav{padding:10px;display:flex;flex-direction:column;gap:6px}
+.nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;color:#e8e9ee;transition:background var(--trans)}
+.nav-link:hover{background:rgba(255,255,255,.08)}
+.nav-link.active{background:rgba(255,255,255,.14)}
+.nav-ico{width:18px;height:18px}
+.side-spacer{flex:1}
+.side-bottom{padding:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
+.main{padding:16px;max-width:1200px;margin:0 auto;width:100%}
+
+/* Views */
+.view{display:none;animation:fade .25s ease both}
+.view.active{display:block}
+.card{background:linear-gradient(180deg,var(--glass1),var(--glass2));border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);box-shadow:var(--soft);padding:16px}
+.h1{font-family:"Playfair Display",serif;font-size:24px;margin:0 0 6px}
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.02)}
+.note{color:var(--muted);font-size:14px}
+
+/* Grids */
+.grid{display:grid;gap:12px}
+.grid-2{display:grid;gap:12px;grid-template-columns:1fr}
+.grid-3{display:grid;gap:12px;grid-template-columns:1fr}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:900px){
+  .shell{grid-template-columns:72px 1fr}
+  .side-title{display:none}
+  .nav-link span{display:none}
+}
+@media (min-width:760px){
+  .grid-2{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1024px){
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>AI Content Assistant</span>
+      </div>
+      <div class="search" aria-label="Global search">
+        <div id="kbar" class="kbar">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search-input" type="text" placeholder="Search… (Ctrl/Cmd+K)" aria-label="Search" style="flex:1;background:transparent;border:0;outline:0;color:#fff">
+          <span class="khint">⌘K</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn">Notifications</button>
+        <div class="avatar" title="Profile"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-inner">
+        <div class="side-top">
+          <div class="side-title">Menu</div>
+          <button id="sideToggle" class="side-toggle" aria-label="Collapse sidebar">≡</button>
+        </div>
+        <nav class="side-nav" role="navigation" aria-label="Main">
+          <a class="nav-link active" data-view="home"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4V12H9v10H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+          <a class="nav-link" data-view="projects"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="7" height="7"/><rect x="14" y="4" width="7" height="7"/><rect x="3" y="15" width="7" height="7"/><rect x="14" y="15" width="7" height="7"/></svg><span>Projects</span></a>
+          <a class="nav-link" data-view="content"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 8h10M7 12h7"/></svg><span>Content</span></a>
+          <a class="nav-link" data-view="calendar"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Calendar</span></a>
+          <a class="nav-link" data-view="assets"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16v10H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Assets</span></a>
+          <a class="nav-link" data-view="analytics"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="10" width="3" height="6"/><rect x="12" y="7" width="3" height="9"/><rect x="17" y="12" width="3" height="4"/></svg><span>Analytics</span></a>
+          <a class="nav-link" data-view="settings"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 8.6 15a1.65 1.65 0 0 0-1.82-.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 8.6a1.65 1.65 0 0 0-.33-1.82l-.06-.06A2 2 0 1 1 7.04 3.9l.06.06A1.65 1.65 0 0 0 8.6 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 15 8.6a1.65 1.65 0 0 0 1.82.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 15z"/></svg><span>Settings</span></a>
+        </nav>
+        <div class="side-spacer"></div>
+        <div class="side-bottom">
+          <button class="btn btn-primary" id="primaryAction">New</button>
+          <button class="btn" id="secondaryAction">Quick Action</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="view-home" class="view active">
+        <div class="grid reveal">
+          <div class="card">
+            <h1 class="h1">Home</h1>
+            <p class="note">This overview is blank. Add content widgets when data is connected.</p>
+            <div class="empty">
+              <div><strong>Get started</strong></div>
+              <button class="btn btn-primary" id="createFirst">Create your first project</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="h1" style="font-size:18px">Pipeline</div>
+              <div class="empty"><span>No stages yet.</span><button class="btn">Define stages</button></div>
+            </div>
+            <div class="card">
+              <div class="h1" style="font-size:18px">Performance</div>
+              <div class="empty"><span>No metrics available.</span><button class="btn">Connect analytics</button></div>
+            </div>
+            <div class="card">
+              <div class="h1" style="font-size:18px">Activity</div>
+              <div class="empty"><span>No recent activity.</span><button class="btn">Invite teammates</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-projects" class="view">
+        <div class="card reveal">
+          <h1 class="h1">Projects</h1>
+          <p class="note">No projects yet.</p>
+          <div class="empty">
+            <span>Create a project to organize content, assets, and approvals.</span>
+            <button class="btn btn-primary">New project</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-content" class="view">
+        <div class="card reveal">
+          <h1 class="h1">Content</h1>
+          <p class="note">Your content board will appear here.</p>
+          <div class="empty">
+            <span>No content items yet.</span>
+            <button class="btn">New brief</button>
+            <button class="btn">Generate content</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-calendar" class="view">
+        <div class="card reveal">
+          <h1 class="h1">Calendar</h1>
+          <p class="note">Connect channels to schedule and view upcoming posts.</p>
+          <div class="empty">
+            <span>No events scheduled.</span>
+            <button class="btn">Connect channels</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-assets" class="view">
+        <div class="card reveal">
+          <h1 class="h1">Assets</h1>
+          <p class="note">Upload brand packs, images, PDFs, and tone guides.</p>
+          <div class="empty">
+            <span>No assets yet.</span>
+            <button class="btn btn-primary">Upload assets</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-analytics" class="view">
+        <div class="card reveal">
+          <h1 class="h1">Analytics</h1>
+          <p class="note">Charts and KPIs will display here once data is connected.</p>
+          <div class="empty">
+            <span>No analytics sources connected.</span>
+            <button class="btn">Connect GA4</button>
+            <button class="btn">Connect Search Console</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="card reveal" style="max-width:720px">
+          <h1 class="h1">Settings</h1>
+          <div class="grid-2" style="margin-top:6px">
+            <div>
+              <label class="note">Brand name</label>
+              <div class="input"><input type="text" placeholder="AI Content Assistant"></div>
+            </div>
+            <div>
+              <label class="note">Voice & tone</label>
+              <div class="input"><input type="text" placeholder="Clear, confident, helpful"></div>
+            </div>
+            <div>
+              <label class="note">Terms to avoid</label>
+              <div class="input"><input type="text" placeholder="e.g., free, unlimited"></div>
+            </div>
+            <div>
+              <label class="note">Compliance notes</label>
+              <div class="input"><input type="text" placeholder="Add compliance reminders"></div>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+function revealAll(){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'))}
+revealAll()
+
+const links=document.querySelectorAll('.nav-link')
+function setView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'))
+  const t=document.getElementById('view-'+v)
+  if(t)t.classList.add('active')
+  links.forEach(a=>a.classList.toggle('active',a.dataset.view===v))
+}
+links.forEach(a=>a.addEventListener('click',()=>setView(a.dataset.view)))
+
+document.addEventListener('keydown',e=>{
+  const isMac=navigator.platform.toUpperCase().includes('MAC')
+  if((isMac && e.metaKey && e.key.toLowerCase()==='k')||(!isMac && e.ctrlKey && e.key.toLowerCase()==='k')){
+    e.preventDefault()
+    document.getElementById('search-input').focus()
+  }
+})
+
+const sideToggle=document.getElementById('sideToggle')
+sideToggle.addEventListener('click',()=>{
+  const shell=document.querySelector('.shell')
+  const collapsed=getComputedStyle(shell).gridTemplateColumns.startsWith('72px')
+  shell.style.gridTemplateColumns=collapsed?'240px 1fr':'72px 1fr'
+})
+
+document.getElementById('primaryAction').addEventListener('click',()=>setView('projects'))
+document.getElementById('secondaryAction').addEventListener('click',()=>setView('content'))
+const first=document.getElementById('createFirst'); if(first) first.addEventListener('click',()=>setView('projects'))
+</script>
+</body>
+</html>

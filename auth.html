@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>AI Content Assistant — Login & Signup</title>
+<meta name="description" content="Sign in or create an account to access AI Content Assistant."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--fg:#f5f6f7;--muted:#b6b8bd;--line:#1a1b1f;--accent:#ffffff;--blur:14px;--radius:16px;--shadow:0 20px 50px rgba(0,0,0,.55);--soft:0 10px 30px rgba(0,0,0,.35);--trans:250ms cubic-bezier(.2,.8,.2,1);--error:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:radial-gradient(1100px 700px at 80% -20%,rgba(255,255,255,.06),transparent),radial-gradient(800px 600px at -10% 100%,rgba(255,255,255,.04),transparent),#0b0b0c;color:var(--fg);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;scroll-behavior:smooth}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 18px}
+.nav{position:sticky;top:0;z-index:1000;background:rgba(16,16,18,.96);backdrop-filter:saturate(120%) blur(var(--blur));-webkit-backdrop-filter:saturate(120%) blur(var(--blur));border-bottom:1px solid rgba(255,255,255,.14)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:32px;height:32px;border-radius:9px;background:conic-gradient(from 180deg,#fff,#9b9b9b,#2a2a2a,#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),var(--soft)}
+.brand span{font-size:16px}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:var(--fg);font-weight:600;letter-spacing:.2px;transition:transform var(--trans),background var(--trans),opacity var(--trans),border var(--trans)}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
+.btn-primary{background:#fff;color:#000;border-color:#fff;box-shadow:0 8px 30px rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.08)}
+.btn-primary:hover{opacity:.95}
+.main{min-height:calc(100svh - 64px);display:grid;place-items:center;padding:40px 0}
+.shell{width:100%;max-width:900px;display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1fr;gap:0}
+.side{display:none;padding:26px;border-right:1px solid rgba(255,255,255,.08)}
+.side h2{font-family:"Playfair Display",serif;font-size:28px;line-height:1.15;margin:0 0 10px}
+.side p{color:#d7d8dc;margin:0}
+.form-wrap{padding:20px}
+.tabs{display:flex;gap:8px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.10);padding:8px;border-radius:14px;margin-bottom:14px}
+.tab{flex:1;display:flex;justify-content:center;align-items:center;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;transition:background var(--trans),color var(--trans)}
+.tab.active{background:#fff;color:#000}
+.title{font-family:"Playfair Display",serif;font-size:24px;margin:6px 0 6px}
+.sub{color:#d7d8dc;margin:0 0 14px}
+.row{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+label{font-size:13px;color:#d7d8dc}
+.input{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;transition:border var(--trans),background var(--trans)}
+.input:focus-within{border-color:#fff;background:rgba(255,255,255,.1)}
+.input input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:15px}
+.icon{width:18px;height:18px;opacity:.9}
+.eye{cursor:pointer;user-select:none}
+.helper{display:flex;justify-content:space-between;align-items:center}
+.small{font-size:12px;color:var(--muted)}
+.error{font-size:12px;color:var(--error);min-height:16px}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.sep{display:flex;align-items:center;gap:10px;margin:10px 0}
+.sep .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.socials{display:grid;grid-template-columns:1fr;gap:10px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);transition:transform var(--trans),background var(--trans)}
+.sbtn:hover{transform:translateY(-1px);background:rgba(255,255,255,.10)}
+.sbtn img{width:18px;height:18px}
+.alt{margin-top:8px;text-align:center}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 700ms ease,transform 700ms ease}
+.reveal.show{opacity:1;transform:none}
+.footer{padding:20px 0 40px;text-align:center;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f1116;color:#fff;border:1px solid rgba(255,255,255,.18);padding:14px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:2000;display:flex;gap:10px;align-items:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast .dot{width:10px;height:10px;border-radius:50%;background:#8bff9b;box-shadow:0 0 12px #8bff9b66}
+@media(min-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .side{display:block}
+  .form-wrap{padding:26px}
+  .title{font-size:28px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <span>AI Content Assistant</span>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="btn">Home</a>
+      <a href="#" class="btn btn-primary" id="back-cta">Back to app</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="container shell reveal">
+    <div class="card grid">
+      <aside class="side">
+        <h2>Welcome back.</h2>
+        <p>Sign in to create high‑quality content, publish faster, and stay on brand—everywhere.</p>
+      </aside>
+      <section class="form-wrap">
+        <div class="tabs" role="tablist" aria-label="Auth tabs">
+          <button class="tab active" id="tab-login" aria-selected="true" aria-controls="panel-login" role="tab">Login</button>
+          <button class="tab" id="tab-signup" aria-selected="false" aria-controls="panel-signup" role="tab">Signup</button>
+        </div>
+
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+          <h1 class="title">Welcome back</h1>
+          <p class="sub">Use your email and password or continue with a provider.</p>
+
+          <form id="form-login" novalidate>
+            <div class="row">
+              <label for="login-email">Email</label>
+              <div class="input"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v12H4z" fill="none"/><path d="M20 6H4v12h16V6zm-2 2-6 4.5L6 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><input id="login-email" name="email" type="email" placeholder="name@company.com" required autocomplete="email"></div>
+              <div id="login-email-error" class="error"></div>
+            </div>
+            <div class="row">
+              <label for="login-pass">Password</label>
+              <div class="input"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg><input id="login-pass" name="password" type="password" placeholder="••••••••" required autocomplete="current-password"><span class="eye" data-toggle="login-pass">👁️</span></div>
+              <div id="login-pass-error" class="error"></div>
+            </div>
+            <div class="helper">
+              <span class="small"></span>
+              <a href="#" class="small">Forgot password?</a>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="login-submit">Login</button>
+            </div>
+            <div class="sep"><div class="line"></div><span class="small">or continue with</span><div class="line"></div></div>
+            <div class="socials">
+              <button class="sbtn" type="button" data-provider="google"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFC107' d='M43.6 20.5H42V20H24v8h11.3C33.7 32.3 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.7 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z'/%3E%3Cpath fill='%23FF3D00' d='M6.3 14.7l6.6 4.8C14.6 16.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.7 29.6 4 24 4 16.1 4 9.2 8.3 6.3 14.7z'/%3E%3Cpath fill='%2304A66' d='M24 44c5.1 0 9.9-1.9 13.5-5.2l-6.2-5.3C29.2 35.9 26.8 36.9 24 36c-5.2 0-9.6-3.7-11.3-8.5l-6.4 4.9C9.2 39.6 16 44 24 44z'/%3E%3Cpath fill='%233197F3' d='M43.6 20.5H42V20H24v8h11.3c-1.3 3.8-4.7 6.5-9.3 6.5-5.2 0-9.6-3.7-11.3-8.5l-6.4 4.9C9.2 39.6 16 44 24 44c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.4-3.5z'/%3E%3C/svg%3E"/><span>Continue with Google</span></button>
+              <button class="sbtn" type="button" data-provider="apple"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23fff' d='M9.2 1.1c-.6.7-1 1.6-.9 2.5.9.1 1.9-.4 2.5-1.1.6-.7 1-1.6.9-2.5-.9-.1-1.9.4-2.5 1.1zM12.5 9.7c-.3.6-.5.9-.9 1.4-.6.8-1.5 1.7-2.6 1.7-1 .0-1.3-.5-2.4-.5s-1.4.5-2.4.5c-1.1 0-1.9-.9-2.6-1.7C-.2 9 .2 6.4 1.5 4.7 2.2 3.8 3.2 3.2 4.3 3.2c1.1 0 1.8.6 2.4.6.6 0 1.6-.7 2.8-.6.5 0 2 .1 3 1.5-.1.1-1.8 1.1-1.8 3.1 0 2.5 2.3 3.3 1.8 3.9z'/%3E%3C/svg%3E"/><span>Continue with Apple</span></button>
+              <button class="sbtn" type="button" data-provider="github"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-1-1.2-1-1.2-.8-.6.1-.6.1-.6.9.1 1.3.9 1.3.9.8 1.3 2.1.9 2.6.7.1-.6.3-1 .6-1.2-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.9-2.2-.1-.2-.4-1 .1-2.1 0 0 .8-.3 2.4.9.7-.2 1.4-.3 2.1-.3s1.4.1 2.1.3c1.6-1.1 2.4-.9 2.4-.9.5 1.1.2 1.9.1 2.1.6.6.9 1.3.9 2.2 0 3.1-1.8 3.8-3.6 4 .3.2.6.8.6 1.6v2.3c0 .2.2.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z'/%3E%3C/svg%3E"/><span>Continue with GitHub</span></button>
+            </div>
+            <p class="small alt">New here? <a href="#" id="go-signup">Create an account</a></p>
+          </form>
+        </div>
+
+        <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+          <h1 class="title">Create your account</h1>
+          <p class="sub">Start creating on‑brand content in minutes.</p>
+
+          <form id="form-signup" novalidate>
+            <div class="row">
+              <label for="signup-email">Email</label>
+              <div class="input"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v12H4z" fill="none"/><path d="M20 6H4v12h16V6zm-2 2-6 4.5L6 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><input id="signup-email" name="email" type="email" placeholder="name@company.com" required autocomplete="email"></div>
+              <div id="signup-email-error" class="error"></div>
+            </div>
+            <div class="row">
+              <label for="signup-pass">Password</label>
+              <div class="input"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg><input id="signup-pass" name="password" type="password" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password"><span class="eye" data-toggle="signup-pass">👁️</span></div>
+              <div id="signup-pass-error" class="error"></div>
+            </div>
+            <div class="row">
+              <label for="signup-pass2">Confirm password</label>
+              <div class="input"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg><input id="signup-pass2" name="password2" type="password" placeholder="Repeat password" required autocomplete="new-password"><span class="eye" data-toggle="signup-pass2">👁️</span></div>
+              <div id="signup-pass2-error" class="error"></div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="signup-submit">Create account</button>
+            </div>
+            <div class="sep"><div class="line"></div><span class="small">or continue with</span><div class="line"></div></div>
+            <div class="socials">
+              <button class="sbtn" type="button" data-provider="google"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFC107' d='M43.6 20.5H42V20H24v8h11.3C33.7 32.3 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.7 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z'/%3E%3Cpath fill='%23FF3D00' d='M6.3 14.7l6.6 4.8C14.6 16.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.7 29.6 4 24 4 16.1 4 9.2 8.3 6.3 14.7z'/%3E%3Cpath fill='%2304A66' d='M24 44c5.1 0 9.9-1.9 13.5-5.2l-6.2-5.3C29.2 35.9 26.8 36.9 24 36c-5.2 0-9.6-3.7-11.3-8.5l-6.4 4.9C9.2 39.6 16 44 24 44z'/%3E%3Cpath fill='%233197F3' d='M43.6 20.5H42V20H24v8h11.3c-1.3 3.8-4.7 6.5-9.3 6.5-5.2 0-9.6-3.7-11.3-8.5l-6.4 4.9C9.2 39.6 16 44 24 44c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.4-3.5z'/%3E%3C/svg%3E"/><span>Continue with Google</span></button>
+              <button class="sbtn" type="button" data-provider="apple"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23fff' d='M9.2 1.1c-.6.7-1 1.6-.9 2.5.9.1 1.9-.4 2.5-1.1.6-.7 1-1.6.9-2.5-.9-.1-1.9.4-2.5 1.1zM12.5 9.7c-.3.6-.5.9-.9 1.4-.6.8-1.5 1.7-2.6 1.7-1 .0-1.3-.5-2.4-.5s-1.4.5-2.4.5c-1.1 0-1.9-.9-2.6-1.7C-.2 9 .2 6.4 1.5 4.7 2.2 3.8 3.2 3.2 4.3 3.2c1.1 0 1.8.6 2.4.6.6 0 1.6-.7 2.8-.6.5 0 2 .1 3 1.5-.1.1-1.8 1.1-1.8 3.1 0 2.5 2.3 3.3 1.8 3.9z'/%3E%3C/svg%3E"/><span>Continue with Apple</span></button>
+              <button class="sbtn" type="button" data-provider="github"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-1-1.2-1-1.2-.8-.6.1-.6.1-.6.9.1 1.3.9 1.3.9.8 1.3 2.1.9 2.6.7.1-.6.3-1 .6-1.2-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.9-2.2-.1-.2-.4-1 .1-2.1 0 0 .8-.3 2.4.9.7-.2 1.4-.3 2.1-.3s1.4.1 2.1.3c1.6-1.1 2.4-.9 2.4-.9.5 1.1.2 1.9.1 2.1.6.6.9 1.3.9 2.2 0 3.1-1.8 3.8-3.6 4 .3.2.6.8.6 1.6v2.3c0 .2.2.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z'/%3E%3C/svg%3E"/><span>Continue with GitHub</span></button>
+            </div>
+            <p class="small alt">Already have an account? <a href="#" id="go-login">Log in</a></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+  <div class="dot"></div>
+  <div id="toast-text">Action complete</div>
+</div>
+
+<footer class="footer">
+  <div class="container">© <span id="year"></span> AI Content Assistant. All rights reserved.</div>
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear()
+function reveal(){document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('show')})}
+reveal()
+
+const tabLogin=document.getElementById('tab-login')
+const tabSignup=document.getElementById('tab-signup')
+const panelLogin=document.getElementById('panel-login')
+const panelSignup=document.getElementById('panel-signup')
+function setTab(which){
+  const isLogin=which==='login'
+  tabLogin.classList.toggle('active',isLogin)
+  tabSignup.classList.toggle('active',!isLogin)
+  tabLogin.setAttribute('aria-selected',String(isLogin))
+  tabSignup.setAttribute('aria-selected',String(!isLogin))
+  panelLogin.hidden=!isLogin
+  panelSignup.hidden=isLogin
+}
+tabLogin.addEventListener('click',()=>setTab('login'))
+tabSignup.addEventListener('click',()=>setTab('signup'))
+document.getElementById('go-signup').addEventListener('click',e=>{e.preventDefault();setTab('signup')})
+document.getElementById('go-login').addEventListener('click',e=>{e.preventDefault();setTab('login')})
+
+function togglePassword(id){const input=document.getElementById(id);input.type=input.type==='password'?'text':'password'}
+document.querySelectorAll('.eye').forEach(e=>e.addEventListener('click',()=>togglePassword(e.dataset.toggle)))
+
+function emailValid(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function showError(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg||''}
+
+function mockAPI(data){return new Promise((res,rej)=>setTimeout(()=>Math.random()<0.88?res({ok:true}):rej(new Error('Network error')),700))}
+function showToast(text){const t=document.getElementById('toast');const tx=document.getElementById('toast-text');tx.textContent=text||'Action complete';t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+
+const fLogin=document.getElementById('form-login')
+fLogin.addEventListener('submit',async e=>{
+  e.preventDefault()
+  const email=document.getElementById('login-email').value.trim()
+  const pass=document.getElementById('login-pass').value
+  let ok=true
+  if(!emailValid(email)){showError('login-email-error','Please enter a valid email');ok=false}else showError('login-email-error','')
+  if(!pass||pass.length<8){showError('login-pass-error','Password must be at least 8 characters');ok=false}else showError('login-pass-error','')
+  if(!ok)return
+  const btn=document.getElementById('login-submit');const text=btn.textContent;btn.disabled=true;btn.textContent='Signing in...'
+  try{await mockAPI({email,pass});showToast('Signed in — welcome back!')}
+  catch(err){showToast('Could not sign in. Please try again.')}
+  finally{btn.disabled=false;btn.textContent=text}
+})
+
+const fSignup=document.getElementById('form-signup')
+fSignup.addEventListener('submit',async e=>{
+  e.preventDefault()
+  const email=document.getElementById('signup-email').value.trim()
+  const p1=document.getElementById('signup-pass').value
+  const p2=document.getElementById('signup-pass2').value
+  let ok=true
+  if(!emailValid(email)){showError('signup-email-error','Please enter a valid email');ok=false}else showError('signup-email-error','')
+  if(!p1||p1.length<8){showError('signup-pass-error','Password must be at least 8 characters');ok=false}else showError('signup-pass-error','')
+  if(p1!==p2){showError('signup-pass2-error','Passwords do not match');ok=false}else showError('signup-pass2-error','')
+  if(!ok)return
+  const btn=document.getElementById('signup-submit');const text=btn.textContent;btn.disabled=true;btn.textContent='Creating...'
+  try{await mockAPI({email,password:p1});showToast('Account created — welcome!')}
+  catch(err){showToast('Could not create account. Please try again.')}
+  finally{btn.disabled=false;btn.textContent=text}
+})
+
+document.querySelectorAll('.sbtn').forEach(b=>{
+  b.addEventListener('click',async ()=>{
+    const prov=b.dataset.provider
+    const txt=b.querySelector('span').textContent
+    b.disabled=true;b.style.opacity='.8'
+    try{await mockAPI({provider:prov});showToast(`${txt}`)}
+    catch(err){showToast(`Could not continue with ${prov}.`)}
+    finally{b.disabled=false;b.style.opacity='1'}
+  })
+})
+</script>
+</body>
+</html>

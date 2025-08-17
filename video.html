@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Create Video — AI Content Assistant</title>
+<meta name="description" content="Create video with templates or custom-trained brand model in a clean, responsive workspace."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c;--fg:#f5f6f7;--muted:#b7b9bf;--line:#1b1c21;--glass1:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.03);
+  --accent:#fff;--card:#111214;--radius:14px;--blur:14px;--soft:0 10px 30px rgba(0,0,0,.35);
+  --trans:220ms cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;scroll-behavior:smooth}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img,video{max-width:100%;display:block}
+.title{font-family:"Playfair Display",serif}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--fg);font-weight:700;letter-spacing:.2px;transition:transform var(--trans),background var(--trans),border var(--trans),opacity var(--trans);cursor:pointer}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
+.btn-primary{background:#fff;color:#000;border-color:#fff;box-shadow:0 8px 30px rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.08)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.24)}
+.switch{display:inline-flex;gap:8px;padding:6px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+.switch .opt{padding:8px 12px;border-radius:10px;cursor:pointer}
+.switch .opt.active{background:#fff;color:#000}
+
+.input{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}
+.input input,.input textarea,.input select{flex:1;background:transparent;border:0;outline:0;color:#fff}
+.input textarea{min-height:120px;resize:vertical}
+
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;padding:6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06)}
+.kbd{border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:0 6px;font-size:12px;color:var(--muted)}
+
+.card{background:linear-gradient(180deg,var(--glass1),var(--glass2));border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);box-shadow:var(--soft)}
+.panel{padding:14px}
+
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(16,16,18,.96);backdrop-filter:saturate(120%) blur(var(--blur));-webkit-backdrop-filter:saturate(120%) blur(var(--blur));border-bottom:1px solid rgba(255,255,255,.14)}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:32px;height:32px;border-radius:9px;background:conic-gradient(from 180deg,#fff,#9b9b9b,#2a2a2a,#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),var(--soft)}
+.actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.status{display:inline-flex;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9cffb0;box-shadow:0 0 8px #9cffb066}
+
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:280px 1fr;gap:12px;padding:12px 16px 24px}
+.stepper{position:sticky;top:76px;align-self:start}
+.step{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background var(--trans),border var(--trans);border:1px solid transparent}
+.step:hover{background:rgba(255,255,255,.06)}
+.step.active{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.16)}
+.step .num{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);font-size:12px}
+.step .label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.workspace{display:grid;gap:12px}
+.mode{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.templates{display:grid;grid-template-columns:1fr;gap:10px}
+.tcard{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);cursor:pointer;transition:background var(--trans),transform var(--trans)}
+.tcard:hover{transform:translateY(-1px);background:rgba(255,255,255,.08)}
+.thumb{width:84px;height:48px;border-radius:10px;background:linear-gradient(135deg,#fff,#2a2a2a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.tmeta{display:flex;flex-direction:column;gap:4px}
+.small{font-size:12px;color:var(--muted)}
+
+.canvas{display:grid;gap:12px}
+.player{aspect-ratio:16/9;border-radius:14px;background:#0f1116;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14)}
+.player .overlay{font-size:12px;color:#9ea0a6}
+.scene-row{display:flex;gap:8px;overflow:auto}
+.scene{min-width:160px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:10px;padding:10px}
+.timeline{display:grid;gap:6px}
+.lane{min-height:36px;border-radius:8px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);display:flex;align-items:center;padding:6px 10px}
+.lane .pill{height:22px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:0 10px;margin-right:6px;display:inline-flex;align-items:center;font-size:12px}
+
+.group{border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.group summary{cursor:pointer;padding:12px 14px;list-style:none}
+.group summary::-webkit-details-marker{display:none}
+.group .content{padding:0 14px 14px;display:grid;gap:10px}
+.row{display:grid;gap:8px}
+.cols{display:grid;gap:8px;grid-template-columns:1fr}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.reveal.show{opacity:1;transform:none}
+
+@media(min-width:760px){
+  .templates{grid-template-columns:repeat(3,1fr)}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1024px){
+  .templates{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <span>Create Video</span>
+    </div>
+    <div class="badge" title="Breadcrumb">Content <span style="opacity:.6">/</span> Create Video</div>
+    <div class="actions">
+      <div class="status"><span class="dot"></span><span id="status-text">Idle</span></div>
+      <button class="btn">Save draft</button>
+      <button id="previewBtn" class="btn">Preview</button>
+      <button id="generateBtn" class="btn btn-primary">Generate</button>
+      <button class="btn">Export</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <aside class="stepper card panel">
+    <div class="step active" data-step="script"><div class="num">1</div><div class="label">Script</div></div>
+    <div class="step" data-step="media"><div class="num">2</div><div class="label">Media</div></div>
+    <div class="step" data-step="voice"><div class="num">3</div><div class="label">Voiceover</div></div>
+    <div class="step" data-step="style"><div class="num">4</div><div class="label">Style</div></div>
+    <div class="step" data-step="timing"><div class="num">5</div><div class="label">Timing</div></div>
+    <div class="step" data-step="captions"><div class="num">6</div><div class="label">Captions</div></div>
+    <div class="step" data-step="music"><div class="num">7</div><div class="label">Music / SFX</div></div>
+    <div class="step" data-step="output"><div class="num">8</div><div class="label">Output</div></div>
+  </aside>
+
+  <section class="workspace">
+    <div class="card panel reveal">
+      <div class="mode">
+        <div class="title" style="font-size:22px">Start mode</div>
+        <div class="switch" role="tablist" aria-label="Mode switch">
+          <button id="opt-templates" class="opt active" role="tab" aria-selected="true">Templates</button>
+          <button id="opt-custom" class="opt" role="tab" aria-selected="false">Custom Model</button>
+        </div>
+        <span class="small">Press <span class="kbd">G</span> to Generate</span>
+      </div>
+    </div>
+
+    <div id="templatesBlock" class="card panel reveal">
+      <div class="title" style="font-size:20px;margin-bottom:6px">Choose a template</div>
+      <div class="templates">
+        <div class="tcard" data-template="explainer"><div class="thumb"></div><div class="tmeta"><strong>Explainer</strong><span class="small">60s • 16:9 • Minimal</span></div></div>
+        <div class="tcard" data-template="product"><div class="thumb"></div><div class="tmeta"><strong>Product Demo</strong><span class="small">45s • 1:1 • Bold</span></div></div>
+        <div class="tcard" data-template="ugc"><div class="thumb"></div><div class="tmeta"><strong>UGC Ad</strong><span class="small">30s • 9:16 • Creator</span></div></div>
+        <div class="tcard" data-template="teaser"><div class="thumb"></div><div class="tmeta"><strong>Launch Teaser</strong><span class="small">15s • 9:16 • Kinetic</span></div></div>
+        <div class="tcard" data-template="onboarding"><div class="thumb"></div><div class="tmeta"><strong>Onboarding</strong><span class="small">90s • 16:9 • Corporate</span></div></div>
+        <div class="tcard" data-template="testimonial"><div class="thumb"></div><div class="tmeta"><strong>Testimonial</strong><span class="small">45s • 1:1 • Clean</span></div></div>
+        <div class="tcard" data-template="case"><div class="thumb"></div><div class="tmeta"><strong>Case Study</strong><span class="small">60s • 16:9 • Minimal</span></div></div>
+        <div class="tcard" data-template="feature"><div class="thumb"></div><div class="tmeta"><strong>Feature Update</strong><span class="small">20s • 9:16 • Bold</span></div></div>
+      </div>
+    </div>
+
+    <div id="customBlock" class="card panel reveal" style="display:none">
+      <div class="title" style="font-size:20px;margin-bottom:6px">Use Custom Model</div>
+      <div class="row">
+        <div class="input"><select aria-label="Brand pack"><option selected>Select Brand Pack</option><option>Brand Pack A</option><option>Brand Pack B</option></select></div>
+        <div class="cols">
+          <div class="input"><input type="text" placeholder="Voice sample (optional) URL"></div>
+          <div class="input"><input type="text" placeholder="Motion style notes (optional)"></div>
+        </div>
+        <div class="ctrls">
+          <button class="btn">Upload brand assets</button>
+          <button class="btn">Manage packs</button>
+        </div>
+        <span class="small">Brand Pack combines voice, captions, LUT, motion presets, and logo rules.</span>
+      </div>
+    </div>
+
+    <div class="canvas reveal">
+      <div class="player card">
+        <div class="overlay">Preview — 16:9 • Safe zones</div>
+      </div>
+      <div class="card panel">
+        <div class="title" style="font-size:18px;margin-bottom:8px">Scenes</div>
+        <div class="scene-row">
+          <div class="scene"><strong>1</strong><div class="small">Intro hook</div></div>
+          <div class="scene"><strong>2</strong><div class="small">Value prop</div></div>
+          <div class="scene"><strong>3</strong><div class="small">Feature</div></div>
+          <div class="scene"><strong>4</strong><div class="small">CTA</div></div>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="title" style="font-size:18px;margin-bottom:8px">Timeline</div>
+        <div class="timeline">
+          <div class="lane"><span class="small" style="min-width:80px;display:inline-block">Video</span><span class="pill">Scene 1</span><span class="pill">Scene 2</span><span class="pill">Scene 3</span></div>
+          <div class="lane"><span class="small" style="min-width:80px;display:inline-block">Overlays</span><span class="pill">Lower third</span><span class="pill">Caption strip</span></div>
+          <div class="lane"><span class="small" style="min-width:80px;display:inline-block">Captions</span><span class="pill">Auto</span></div>
+          <div class="lane"><span class="small" style="min-width:80px;display:inline-block">VO</span><span class="pill">v1</span></div>
+          <div class="lane"><span class="small" style="min-width:80px;display:inline-block">Music</span><span class="pill">Tech ambient</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card panel reveal">
+      <details class="group" open>
+        <summary><strong>Script</strong></summary>
+        <div class="content">
+          <div class="row">
+            <div class="input"><textarea placeholder="Paste outline, bullets, or start typing your script..."></textarea></div>
+          </div>
+          <div class="cols">
+            <div class="input"><input type="text" placeholder="Tone: confident / warm / enthusiastic"></div>
+            <div class="input"><input type="text" placeholder="Reading level (e.g., Grade 7)"></div>
+          </div>
+          <div class="ctrls">
+            <button class="btn">Split into scenes</button>
+            <button class="btn">Generate hooks</button>
+            <button class="btn">Create CTA ideas</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><strong>Media</strong></summary>
+        <div class="content">
+          <div class="ctrls">
+            <button class="btn">Upload files</button>
+            <button class="btn">Brand library</button>
+            <button class="btn">Search stock</button>
+            <button class="btn">Auto B‑roll</button>
+          </div>
+          <div class="cols">
+            <div class="input"><input type="text" placeholder="Smart crop: center face/product"></div>
+            <div class="input"><input type="text" placeholder="Background removal: on/off"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><strong>Voiceover</strong></summary>
+        <div class="content">
+          <div class="cols">
+            <div class="input"><select><option>Choose voice</option><option>Female — Warm</option><option>Male — Confident</option></select></div>
+            <div class="input"><input type="text" placeholder="Pronunciation dictionary (optional)"></div>
+          </div>
+          <div class="cols">
+            <div class="input"><input type="text" placeholder="Pace: Normal"></div>
+            <div class="input"><input type="text" placeholder="Emphasis: Keywords"></div>
+          </div>
+          <div class="ctrls"><button class="btn">Upload VO</button><button class="btn">Clone voice</button></div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><strong>Style</strong></summary>
+        <div class="content">
+          <div class="cols">
+            <div class="input"><select><option>Motion system: Minimal</option><option>Bold</option><option>Kinetic</option><option>Corporate</option><option>Creator UGC</option></select></div>
+            <div class="input"><select><option>Captions: Karaoke</option><option>Word-by-word</option><option>Outlined</option></select></div>
+          </div>
+          <div class="cols">
+            <div class="input"><input type="text" placeholder="Lower-third style"></div>
+            <div class="input"><input type="text" placeholder="Logo watermark position"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><strong>Timing</strong></summary>
+        <div class="content">
+          <div class="cols">
+            <div class="input"><input type="text" placeholder="Beat-sync to music: off"></div>
+            <div class="input"><input type="text" placeholder="Transitions: Subtle"></div>
+          </div>
+          <div class="input"><input type="text" placeholder="Speed ramping segments (e.g., scene2: 1.2x)"></div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><strong>Captions</strong></summary>
+        <div class="content">
+          <div class="cols">
+            <div class="input"><select><option>Language: Auto (EN)</option><option>ES</option><option>FR</option><option>DE</option></select></div>
+            <div class="input"><select><option>Style: Stripe</option><option>Boxed</option><option>Outlined</option></select></div>
+          </div>
+          <div class="ctrls">
+            <button class="btn">Generate from VO</button>
+            <button class="btn">Import .srt</button>
+            <button class="btn">Export .vtt</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><strong>Music / SFX</strong></summary>
+        <div class="content">
+          <div class="cols">
+            <div class="input"><select><option>Mood: Tech</option><option>Uplifting</option><option>Cinematic</option><option>Ambient</option></select></div>
+            <div class="input"><input type="text" placeholder="Ducking under VO: -8dB"></div>
+          </div>
+          <div class="ctrls">
+            <button class="btn">Add swoosh</button>
+            <button class="btn">Add click</button>
+            <button class="btn">Add riser</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><strong>Output</strong></summary>
+        <div class="content">
+          <div class="cols">
+            <div class="input"><select><option>Aspect: 16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></div>
+            <div class="input"><select><option>Quality: 1080p</option><option>720p</option><option>4K</option></select></div>
+          </div>
+          <div class="ctrls">
+            <button class="btn">MP4</button>
+            <button class="btn">GIF</button>
+            <button class="btn">Audio only</button>
+            <button class="btn">Captions</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.reveal').forEach(el=>{requestAnimationFrame(()=>el.classList.add('show'))})
+
+const optTemplates=document.getElementById('opt-templates')
+const optCustom=document.getElementById('opt-custom')
+const templatesBlock=document.getElementById('templatesBlock')
+const customBlock=document.getElementById('customBlock')
+function setMode(mode){
+  const isTemp=mode==='templates'
+  optTemplates.classList.toggle('active',isTemp)
+  optCustom.classList.toggle('active',!isTemp)
+  optTemplates.setAttribute('aria-selected',String(isTemp))
+  optCustom.setAttribute('aria-selected',String(!isTemp))
+  templatesBlock.style.display=isTemp?'block':'none'
+  customBlock.style.display=isTemp?'none':'block'
+}
+optTemplates.addEventListener('click',()=>setMode('templates'))
+optCustom.addEventListener('click',()=>setMode('custom'))
+
+document.addEventListener('keydown',e=>{
+  if(e.key.toLowerCase()==='g'){e.preventDefault();pulseStatus('Generating…')}
+})
+
+const generateBtn=document.getElementById('generateBtn')
+const previewBtn=document.getElementById('previewBtn')
+const statusText=document.getElementById('status-text')
+function pulseStatus(text){
+  statusText.textContent=text
+  generateBtn.disabled=true; previewBtn.disabled=true
+  setTimeout(()=>{statusText.textContent='Ready';generateBtn.disabled=false;previewBtn.disabled=false},1200)
+}
+generateBtn.addEventListener('click',()=>pulseStatus('Generating…'))
+previewBtn.addEventListener('click',()=>pulseStatus('Preparing preview…'))
+
+document.querySelectorAll('.step').forEach(s=>{
+  s.addEventListener('click',()=>{
+    document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'))
+    s.classList.add('active')
+    const id=s.dataset.step
+    const groups=document.querySelectorAll('.group')
+    groups.forEach(g=>{
+      const title=g.querySelector('summary strong')?.textContent?.toLowerCase()||''
+      if(title.includes(id)){g.open=true}else{g.open=false}
+    })
+    window.scrollTo({top:document.querySelector('.canvas').getBoundingClientRect().top + window.scrollY - 80,behavior:'smooth'})
+  })
+})
+
+document.querySelectorAll('.tcard').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tcard').forEach(x=>x.style.outline='none')
+    t.style.outline='2px solid #fff'
+    pulseStatus('Template selected')
+  })
+})
+</script>
+</body>
+</html>

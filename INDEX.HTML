@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>AI Content Assistant — Save Time. Publish Faster.</title>
+<meta name="description" content="An AI tool that saves effort and time for businesses that need content to promote products across channels." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--fg:#f5f6f7;--muted:#b6b8bd;--line:#1a1b1f;--accent:#ffffff;--blur:12px;--radius:14px;--shadow:0 10px 30px rgba(0,0,0,.45);--shadow-soft:0 6px 20px rgba(0,0,0,.35);--max:1150px;--trans:250ms cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;scroll-behavior:smooth}
+img{max-width:100%;display:block;height:auto}
+a{text-decoration:none;color:inherit}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:48px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:var(--fg);transition:transform var(--trans),background var(--trans),border var(--trans),opacity var(--trans);font-weight:600;letter-spacing:.2px}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
+.btn-primary{background:#fff;color:#000;border-color:#fff;box-shadow:0 8px 30px rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.08)}
+.btn-primary:hover{transform:translateY(-1px);opacity:.95}
+.nav{position:sticky;top:0;z-index:1000;background:rgba(16,16,18,.96);backdrop-filter:saturate(120%) blur(var(--blur));-webkit-backdrop-filter:saturate(120%) blur(var(--blur));border-bottom:1px solid rgba(255,255,255,.14)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.1px}
+.logo{width:32px;height:32px;border-radius:9px;background:conic-gradient(from 180deg,#fff,#9b9b9b,#2a2a2a,#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),var(--shadow-soft)}
+.brand span{font-size:16px}
+.nav-links{display:none;gap:18px;align-items:center;flex-wrap:wrap}
+.nav-links a{position:relative;padding:10px;border-radius:10px}
+.nav-links a:hover{background:rgba(255,255,255,.06)}
+.nav-links a.active{background:rgba(255,255,255,.10)}
+.hamburger{display:inline-flex;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.10);align-items:center;justify-content:center;cursor:pointer}
+.hamburger span,.hamburger::before,.hamburger::after{content:"";display:block;width:20px;height:2px;background:#fff;transition:transform var(--trans),opacity var(--trans)}
+.hamburger::before{transform:translateY(-6px)}
+.hamburger::after{transform:translateY(6px)}
+.hamburger.active span{opacity:0}
+.hamburger.active::before{transform:rotate(45deg)}
+.hamburger.active::after{transform:rotate(-45deg)}
+.mobile-panel{display:none;position:fixed;inset:64px 0 0 0;background:rgba(16,16,18,.98);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.mobile-panel .container{display:flex;flex-direction:column;gap:10px}
+.mobile-links{display:flex;flex-direction:column;gap:8px}
+.hero{padding:56px 0 36px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.28em;color:var(--muted)}
+.title{font-family:"Playfair Display",serif;font-size:clamp(28px,7.2vw,56px);line-height:1.12;margin:10px 0 14px;min-height:1.2em}
+.typewriter{display:inline-block;position:relative}
+.typewriter::after{content:"";position:absolute;right:-4px;top:0;height:1.1em;width:2px;background:#fff;animation:blink 1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.subtitle{font-size:clamp(15px,3.8vw,19px);color:#d7d8dc;max-width:70ch}
+.waitlist{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.waitlist input{flex:1 1 220px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;outline:none;transition:border var(--trans),background var(--trans)}
+.waitlist input::placeholder{color:#999}
+.waitlist input:focus{border-color:#fff;background:rgba(255,255,255,.10)}
+.tiny{font-size:12px;color:var(--muted);margin-top:8px}
+.stat-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);padding:8px 12px;border-radius:999px;font-size:12px;color:#e9e9ea}
+.hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.strip{margin-top:10px;display:grid;grid-template-columns:1fr;gap:10px}
+.tile{padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02))}
+.tile h4{margin:0 0 6px;font-size:15px}
+.tile p{margin:0;color:#c9c9ce;font-size:13px}
+.section{padding:44px 0}
+.section h2{font-family:"Playfair Display",serif;font-size:clamp(22px,6vw,36px);margin:0 0 10px}
+.grid-3{display:grid;grid-template-columns:1fr;gap:12px}
+.card{padding:18px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow-soft)}
+.step{font-size:12px;text-transform:uppercase;letter-spacing:.24em;color:var(--muted);margin-bottom:6px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:#d1d2d6}
+.reviews{display:grid;grid-template-columns:1fr;gap:12px}
+.review{padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+.stars{letter-spacing:2px}
+.who{display:flex;align-items:center;gap:10px;margin-top:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#2a2b2f}
+.pricing-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+.plan{position:relative;padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:var(--shadow-soft)}
+.badge{position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.24);color:#fff;background:rgba(255,255,255,.08)}
+.price{font-size:30px;font-weight:800;margin:8px 0}
+.period{font-size:14px;color:var(--muted)}
+.ul{margin:12px 0 16px;padding:0;list-style:none}
+.ul li{margin:8px 0;display:flex;gap:8px;align-items:flex-start}
+.ul li::before{content:"•";color:#fff;margin-top:2px}
+.faq{display:grid;grid-template-columns:1fr;gap:12px}
+.qa{padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.qa h4{margin:0 0 6px}
+.cta-band{margin:28px 0;padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.cta-band .title2{font-family:"Playfair Display",serif;font-size:clamp(20px,5vw,28px);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f1116;color:#fff;border:1px solid rgba(255,255,255,.18);padding:14px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:2000;display:flex;gap:10px;align-items:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast .dot{width:10px;height:10px;border-radius:50%;background:#8bff9b;box-shadow:0 0 12px #8bff9b66}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:10px;align-items:center}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 700ms ease,transform 700ms ease}
+.reveal.show{opacity:1;transform:none}
+.fade-in{animation:fade 900ms ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (min-width:680px){
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:28px}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .faq{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:repeat(3,1fr)}
+  .cta-band{flex-direction:row;align-items:center;justify-content:space-between}
+  .foot-grid{grid-template-columns:1fr auto}
+  .nav-links{display:flex}
+}
+@media (min-width:980px){
+  .container{padding:0 22px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <span>AI Content Assistant</span>
+    </div>
+    <div class="nav-links">
+      <a href="#how" data-section="how">How it works</a>
+      <a href="#reviews" data-section="reviews">Reviews</a>
+      <a href="#pricing" data-section="pricing">Pricing</a>
+      <a href="#faq" data-section="faq">FAQ</a>
+      <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
+    </div>
+    <button id="hamburger" class="hamburger" aria-label="Open menu"><span></span></button>
+  </div>
+  <div id="mobile-panel" class="mobile-panel">
+    <div class="container">
+      <div class="mobile-links">
+        <a href="#how">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow fade-in">Save effort. Save time.</div>
+      <h1 class="title fade-in" style="animation-delay:80ms">
+        <span id="typewriter" class="typewriter"></span>
+      </h1>
+      <p class="subtitle fade-in" style="animation-delay:140ms">
+        An AI tool for businesses that need on‑brand content to promote their products across web, email, and social—without the busywork.
+      </p>
+      <form id="waitlist" class="waitlist fade-in" style="animation-delay:220ms">
+        <input aria-label="Email" type="email" name="email" placeholder="Enter your email to join the waitlist" required />
+        <button class="btn btn-primary" type="submit">Join waitlist</button>
+      </form>
+      <div class="tiny">No spam. Unsubscribe anytime.</div>
+      <div class="stat-row">
+        <div class="chip">Cut drafting time by up to 80%</div>
+        <div class="chip">Repurpose to 10+ formats</div>
+        <div class="chip">Brand-safe outputs</div>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <div class="strip">
+        <div class="tile"><h4>Autofill briefs</h4><p>Paste product details. Get a ready content plan.</p></div>
+        <div class="tile"><h4>One-click variants</h4><p>Headlines, hooks, CTAs—instantly on brand.</p></div>
+        <div class="tile"><h4>Multichannel</h4><p>Posts, emails, pages, ads—aligned and consistent.</p></div>
+      </div>
+      <div class="divider"></div>
+      <div class="grid-3">
+        <div class="card"><div class="step">01</div><h3>Add product</h3><p>Link a page or upload basics; we extract key value props.</p></div>
+        <div class="card"><div class="step">02</div><h3>Pick goal</h3><p>Launch, promo, nurture, or SEO. The system adapts tone and length.</p></div>
+        <div class="card"><div class="step">03</div><h3>Publish</h3><p>Export or auto‑schedule to your channels with tracking.</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="container section" id="how">
+  <h2 class="reveal">How it works</h2>
+  <p class="muted reveal" style="max-width:70ch">From product input to polished content—designed for speed, brand safety, and measurable outcomes.</p>
+  <div class="grid-3" style="margin-top:12px">
+    <div class="card reveal"><h3>1) Ingest</h3><p>Paste a URL, upload a PDF, or type bullets. We map features to benefits and audience pain points.</p></div>
+    <div class="card reveal"><h3>2) Generate</h3><p>Drafts for landing pages, emails, ads, and social—plus variations for A/B testing.</p></div>
+    <div class="card reveal"><h3>3) Align</h3><p>Lock brand voice, terms to avoid, compliance notes, and tone per channel.</p></div>
+    <div class="card reveal"><h3>4) Repurpose</h3><p>Turn one piece into threads, shorts, carousels, captions, and snippets automatically.</p></div>
+    <div class="card reveal"><h3>5) Approve</h3><p>Inline edits, version history, and instant stakeholder previews.</p></div>
+    <div class="card reveal"><h3>6) Distribute</h3><p>Export HTML/Markdown, schedule posts, and push to CMS or ESP.</p></div>
+  </div>
+</section>
+
+<section class="container section" id="reviews">
+  <h2 class="reveal">What early users say</h2>
+  <div class="reviews" style="margin-top:10px">
+    <div class="review reveal"><div class="stars">★★★★★</div><p>We shipped our launch page in a day. Copy was on‑brand and conversion‑ready.</p><div class="who"><div class="avatar"></div><div><strong>Aisha</strong><div class="muted">Founder, D2C</div></div></div></div>
+    <div class="review reveal"><div class="stars">★★★★★</div><p>Turned product briefs into a full email sequence—saved our team a full sprint.</p><div class="who"><div class="avatar"></div><div><strong>Marco</strong><div class="muted">Growth Lead, SaaS</div></div></div></div>
+    <div class="review reveal"><div class="stars">★★★★★</div><p>Finally a tool that understands tone guidelines. No rewrites, just publish.</p><div class="who"><div class="avatar"></div><div><strong>Riya</strong><div class="muted">Head of Content</div></div></div></div>
+  </div>
+</section>
+
+<section class="container section" id="pricing">
+  <h2 class="reveal">Subscription tiers</h2>
+  <p class="muted reveal" style="max-width:70ch">Choose a plan that fits the team—upgrade anytime. Annual billing gets 2 months free.</p>
+  <div class="pricing-grid">
+    <div class="plan reveal">
+      <h3>Starter</h3>
+      <div class="price">$19<span class="period">/mo</span></div>
+      <ul class="ul">
+        <li>5 projects</li>
+        <li>50 content drafts/month</li>
+        <li>Basic brand voice</li>
+        <li>Export to HTML/Markdown</li>
+        <li>Email support</li>
+      </ul>
+      <a href="#waitlist" class="btn btn-primary" style="width:100%">Choose Starter</a>
+    </div>
+    <div class="plan reveal">
+      <div class="badge">Most popular</div>
+      <h3>Growth</h3>
+      <div class="price">$49<span class="period">/mo</span></div>
+      <ul class="ul">
+        <li>Unlimited projects</li>
+        <li>500 content drafts/month</li>
+        <li>Advanced brand guardrails</li>
+        <li>A/B variants + multichannel</li>
+        <li>Integrations (CMS/ESP beta)</li>
+      </ul>
+      <a href="#waitlist" class="btn btn-primary" style="width:100%">Choose Growth</a>
+    </div>
+    <div class="plan reveal">
+      <h3>Pro</h3>
+      <div class="price">$99<span class="period">/mo</span></div>
+      <ul class="ul">
+        <li>Everything in Growth</li>
+        <li>Custom tone packs</li>
+        <li>Team approvals & roles</li>
+        <li>Analytics & UTM templates</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#waitlist" class="btn btn-primary" style="width:100%">Choose Pro</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="join">
+  <div class="cta-band reveal">
+    <div>
+      <h3 class="title2">Get early access — join the waitlist</h3>
+      <p class="muted" style="margin:6px 0 0">Be first to try new features and lock in founder pricing.</p>
+    </div>
+    <form id="waitlist-bottom" class="waitlist" style="margin:0">
+      <input aria-label="Email" type="email" name="email" placeholder="Enter your email" required />
+      <button class="btn btn-primary" type="submit">Join waitlist</button>
+    </form>
+  </div>
+</section>
+
+<section class="container section" id="faq">
+  <h2 class="reveal">FAQ</h2>
+  <div class="faq" style="margin-top:10px">
+    <div class="qa reveal"><h4>Is it really on‑brand?</h4><p>Yes—upload guidelines and examples; we lock voice, terms, and style with guardrails.</p></div>
+    <div class="qa reveal"><h4>Which outputs?</h4><p>Landing copy, blogs, ad sets, social posts, captions, email sequences, and short scripts.</p></div>
+    <div class="qa reveal"><h4>Integrations</h4><p>Export to HTML/Markdown. CMS, ESP, and social schedulers are planned. Join the waitlist to get updates.</p></div>
+    <div class="qa reveal"><h4>Pricing</h4><p>Founding plan at launch with generous limits. Early access gets priority features.</p></div>
+  </div>
+</section>
+
+<div class="container divider"></div>
+
+<footer class="container">
+  <div class="foot-grid">
+    <div>© <span id="year"></span> AI Content Assistant. All rights reserved.</div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <a href="#" class="btn">Privacy</a>
+      <a href="#" class="btn">Terms</a>
+      <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+  <div class="dot"></div>
+  <div id="toast-text">Thank you for subscribing — you're on the list!</div>
+</div>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear()
+function showToast(text){const t=document.getElementById('toast');const tx=document.getElementById('toast-text');tx.textContent=text||"Thank you for subscribing — you're on the list!";t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+async function mockJoin(email){return new Promise(r=>setTimeout(r,650))}
+function bindWaitlist(id){const f=document.getElementById(id);if(!f)return;f.addEventListener('submit',async e=>{e.preventDefault();const email=new FormData(f).get('email');const b=f.querySelector('button');b.disabled=true;b.textContent='Joining...';try{await mockJoin(email);b.textContent='Added!';showToast("Thank you for subscribing — you're on the waitlist!") }catch(e){b.disabled=false;b.textContent='Join waitlist';showToast("Something went wrong. Please try again.")}})
+}
+bindWaitlist('waitlist');bindWaitlist('waitlist-bottom')
+const revealObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('show');revealObs.unobserve(en.target)}})},{threshold:.14})
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el))
+const sections=['how','reviews','pricing','faq'];const linkMap={}
+document.querySelectorAll('.nav-links a[data-section]').forEach(a=>linkMap[a.dataset.section]=a)
+const secObs=new IntersectionObserver(es=>{es.forEach(en=>{const id=en.target.id;if(sections.includes(id)&&en.isIntersecting){Object.values(linkMap).forEach(l=>l.classList.remove('active'));if(linkMap[id])linkMap[id].classList.add('active')}})},{rootMargin:'-45% 0px -45% 0px'})
+sections.forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el)})
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const t=document.getElementById(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});closeMobile()}}))
+const burger=document.getElementById('hamburger');const panel=document.getElementById('mobile-panel')
+function openMobile(){panel.style.display='block';burger.classList.add('active');document.body.style.overflow='hidden'}
+function closeMobile(){panel.style.display='none';burger.classList.remove('active');document.body.style.overflow='auto'}
+burger.addEventListener('click',()=>{burger.classList.contains('active')?closeMobile():openMobile()})
+panel.addEventListener('click',e=>{if(e.target===panel)closeMobile()})
+const lines=['Create and publish high‑quality product content in minutes.','Turn briefs into launch‑ready pages, emails, and posts.','One source of truth. Everywhere your audience is.']
+const tw=document.getElementById('typewriter');let li=0,ci=0,del=false
+function type(){const cur=lines[li];if(!del){ci++;tw.textContent=cur.slice(0,ci)}else{ci--;tw.textContent=cur.slice(0,ci)}let d=del?40:62;if(!del&&ci===cur.length){d=1200;del=true}if(del&&ci===0){del=false;li=(li+1)%lines.length;d=500}setTimeout(type,d)}
+type()
+</script>
+</body>
+</html>
